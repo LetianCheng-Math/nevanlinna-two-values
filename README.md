@@ -38,6 +38,10 @@ For lower order $\lambda$ and upper order $\rho$ in the same neighborhood, the p
 - The range below one was known. [Hellerstein and Williamson (1969)](https://doi.org/10.1007/BF02786792) treated entire functions with zeros on a ray. Section 6 of their paper already supplies examples with distinct lower and upper orders in a single interval between consecutive integers.
 - [Miles (2009), pp. 69–71](https://www.acadsci.fi/mathematica/Vol34/vol34pp69-108.pdf) proved the sharp bound just above one under the additional assumption that the combined count is asymptotic to a positive constant times a power of the radius. He also explains why a pointwise comparison with a single ray can fail.
 
+## Revision note
+
+The initial draft overstated the first convolution bound in Section 6. After removing the exponential, the first half of the convolution tends to $L+4$ on the positive tail while the original envelope tends to zero. The corrected bound is $b*W\ll L(qa+v)$. It gives the same integrated estimate against the angular defect used in Sections 6 and 8. The numerical tests include this tail as a regression case.
+
 ## Reproduce the checks
 
 Run from the repository root with Python 3. The first script uses only the standard library. For the second, install NumPy and SciPy.

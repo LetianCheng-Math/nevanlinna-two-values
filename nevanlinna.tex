@@ -35,7 +35,7 @@
 \smallskip
 {\sffamily\bfseries\fontsize{24}{28}\selectfont Nevanlinna's two-value problem\\near positive integers\par}
 \medskip
-{\sffamily Letian Cheng\hfill 17 December 2026\par}
+{\sffamily Letian Cheng\hfill Revised 17 December 2026\par}
 \medskip
 For a meromorphic function $f$ in the plane of finite positive
 order $\rho$, write
@@ -298,14 +298,20 @@ give $A\ge M\ge\pi B-O(1)=q/d-O(1)$.
 Set $b(x)=e^{qx}$ for $\sigma x\ge0$ and $b(x)=e^{qx-|x|}$
 otherwise. With convolution on $\R$ one has
 \[
- b*W\ll L W,\qquad \int b(-s)P(s)\dd s\ll L(D+Z).
+ b*W\ll L(qa+v),\qquad \int b(-s)P(s)\dd s\ll L(D+Z).
 \]
 In the convolution remove the common exponential and use the coordinate
 $y=\sigma x$. For $f_0(y)=\exp(-\operatorname{dist}(y,[0,L])/2)$,
-$\int_{-\infty}^y f_0\le(L+4)f_0(y)$ by direct integration.
-The other half is $\int_{-\infty}^0 e^z f_0(y-z)\dd z\le2f_0(y)$.
-Test $P(s)$ with $\gamma=1$ and use Tonelli and $W\le qa+v$
-for the second estimate.
+\[
+ e^{-qx}(b*W)(x)=\int_{-\infty}^y f_0(t)\dd t+
+                 \int_{-\infty}^0 e^z f_0(y-z)\dd z.
+\]
+The first term equals $2e^{y/2}$ for $y\le0$ and is at most
+$L+4$ for $y>0$. The second is at most $2f_0(y)$ by the
+$1/2$-Lipschitz bound on $\log f_0$. This proves the first estimate.
+The $qa$ term is essential as $y\to+\infty$. For the second, test
+$P(s)$ with $\gamma=1$ and use Tonelli to bound the integral by
+$\int(b*W)(-s)(1-\Re\zeta)\dd\mu$.
 
 \sub{Mass in the long interval}
 Integrating $g''=\mu$ twice by parts yields

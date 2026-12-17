@@ -16,7 +16,29 @@ def derivative_sum(q,s,t,r):
     den=1-2*r*np.cos(t)+r*r
     return np.sum(-s*(-1.)**np.arange(2*q)*(np.sin((p+1)*t)-r*np.sin(p*t))/den)
 
+def convolution_check():
+    # Section 6, after removal of the common exponential. Integrate
+    # separately at the corners to include both tails accurately.
+    for L in (2., 8., 32.):
+        def f(y):
+            return np.exp(-max(0., -y, y-L)/2)
+        for y in (-40., -4., 0., L/2, L, L+2., L+40.):
+            def integrand(t):
+                return f(t)*np.exp(min(0., y-t))
+            cuts = [-np.inf] + sorted(set((0., y, L))) + [np.inf]
+            value = sum(quad(integrand, l, r, epsabs=1e-18)[0]
+                        for l, r in zip(cuts, cuts[1:]))
+            envelope = float(y > 0) + np.exp(-abs(y)/2)
+            assert value <= (L+6)*envelope
+            if y == L+40.:
+                # The previous bound by a constant times L*f(y)
+                # fails for y tending to +infinity.
+                assert value > 1.e7*L*f(y)
+    print('Section 6 convolution checks passed on both tails.')
+
+
 def run():
+    convolution_check()
     count=0
     rng=np.random.default_rng(1969)
     for q in range(1,10):
