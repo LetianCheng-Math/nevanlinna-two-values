@@ -1,0 +1,833 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath,amssymb,mathtools,microtype,xcolor}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm]{geometry}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{mist}{HTML}{E6F3F1}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Nevanlinna's two-value problem near positive integers},pdfauthor={Letian Cheng}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\emergencystretch}{15pt}
+\newcommand{\secn}[2]{\newpage{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\eqbox}[1]{\par\begingroup\setlength\fboxsep{7pt}\colorbox{mist}{\makebox[\dimexpr\linewidth-14pt\relax]{$\displaystyle #1$}}\par\endgroup}
+\newcommand{\tagg}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\dd}{\,d}
+\newcommand{\proofend}{\hfill$\square$}
+\linespread{1.18}
+\begin{document}
+\color{ink}\fontsize{12.6}{15.0}\selectfont
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\small\bfseries\color{accent}VALUE DISTRIBUTION THEORY\quad / \quad RESEARCH DRAFT\par}
+\smallskip
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Nevanlinna's two-value problem\\near positive integers\par}
+\medskip
+{\sffamily Letian Cheng\hfill 17 December 2026\par}
+\medskip
+For a meromorphic function $f$ in the plane of finite positive
+order $\rho$, write
+\[
+ K(f)=\limsup_{r\to\infty}\frac{N(r,0,f)+N(r,\infty,f)}{T(r,f)},
+ \qquad k(\rho)=\inf_{\operatorname{ord} f=\rho}K(f).
+\]
+Here $T$ is the Nevanlinna characteristic and $N$ counts with
+multiplicity in the integrated sense. A fractional linear change
+of range allows any two distinct values.
+
+\sub{Proposed theorem}
+For each positive integer $q$ there is an $\eta_q\in(0,1/2)$
+such that for $0<d<\eta_q$ one has
+\eqbox{k(q-d)=\frac{\sin(\pi d)}{q},\qquad
+       k(q+d)=\frac{\sin(\pi d)}{q+\sin(\pi d)}.}
+Both bounds are attained by the Lindel\"of canonical product.
+In the same intervals the maximum sum of all deficiencies of an
+entire function of order $\rho$, including the deficiency at infinity,
+is $2-k(\rho)$.
+
+\sub{Scope}
+Nevanlinna \tagg{[N]} gave the candidate upper bound in 1925.
+Hellerstein and Williamson \tagg{[HW]} proved the corresponding
+lower bound for entire functions with zeros on a ray. Miles
+\tagg{[M]} obtained the result just above one under
+$N(r,0,f)+N(r,\infty,f)\sim cr^\rho$, $c>0$.
+The argument here imposes no regularity condition on the counts. For prescribed lower and upper
+orders in the same neighborhood, Sections 12--15 obtain the sharp
+constant as the larger of the two endpoint values.
+
+The proof selects a radius using both the radial count and the
+angular distribution of the divisor. It compares the sign changes
+of $\log |f|$ there with those of a product on a single ray.
+The neighborhoods may depend on $q$. This draft gives no assertion
+of coverage between them and has not been independently refereed.
+
+\secn{1}{The kernel on the logarithmic cylinder}
+Fix $q\ge1$ and $\sigma\in\{-1,1\}$. Write $\rho=q+\sigma d$,
+$0<d<1/8$, $p=\lfloor\rho\rfloor$. All implicit constants below
+may depend on $q$, uniformly for small $d$. Put
+\[
+ B=\frac{q}{\sin(\pi d)}+\frac{1+\sigma}{2},\qquad
+ \av{v}=\frac1{2\pi}\int_0^{2\pi}v(\theta)\dd\theta .
+\]
+We will prove $K(f)\ge1/B$. For $z=e^{x+i\theta}$ set
+\[
+ K_p(x,\theta)=\log|1-z|+\Re\sum_{j=1}^p\frac{z^j}{j}.
+\]
+Its circular mean is $x_+=\max(0,x)$. As distributions on
+$\R\times\T$ its Laplacian is $2\pi\delta_{(0,0)}$, where
+$\T=\R/(2\pi\mathbb Z)$. In $L^1(\T)$ the kernel is continuous
+in $x$, including at zero by the integrable logarithmic singularity.
+Its norm is $O((1+x)e^{px})$ for $x>1$ and $O(e^{(p+1)x})$
+for $x<-1$.
+
+\sub{The comparison function}
+Write $H_\rho(\theta)=\int_\R K_p(x,\theta)\rho^2 e^{-\rho x}\dd x$.
+The distributional identity gives
+$H_\rho''+\rho^2 H_\rho=2\pi\rho^2\delta_0$ by integration by parts.
+The periodic solution is unique since $\rho$ is nonintegral.
+Matching the values at $0$ and $2\pi$ and imposing a derivative
+jump of $2\pi\rho^2$ gives
+\[
+ H_\rho(\theta)=\frac{\pi\rho\cos(\rho(\theta-\pi))}{\sin(\pi\rho)}
+ \quad(0\le\theta\le2\pi),\qquad
+ \av{H_\rho}=1,\qquad \av{(H_\rho)_+}=B.
+\]
+Indeed the integral of $|\cos v|$ on $[-\pi\rho,\pi\rho]$ is
+$4q+2\sigma\sin(\pi d)$. Thus
+$\av{|H_\rho|}=2q/\sin(\pi d)+\sigma$, and the positive mean
+follows by adding the signed mean and dividing by two.
+
+\sub{Sharpness}
+For the genus $p$ product with positive zeros $j^{1/\rho}$,
+$j=1,2,\ldots$, divide logarithms and counts at $r$ by $r^\rho/\rho$.
+In $s=\log(|z_j|/r)$ the scaled counting measures tend locally to
+$\rho^2e^{\rho s}\dd s$ and have mass $O(e^{\rho s})$ on $[s,s+1]$.
+By the kernel bounds the scaled logarithm tends in $L^1$ to
+$H_\rho$. Thus $T\sim Br^\rho/\rho$, $N(r,0)\sim r^\rho/\rho$
+and this function gives $k(\rho)\le1/B$.
+
+\secn{2}{A penalty for angular dispersion}
+Suppose a function violates the lower bound. Then, for some
+$\xi>0$ and all sufficiently large $r$,
+\[
+ T(r,f)\ge (B+\xi)\big(N(r,0,f)+N(r,\infty,f)\big).
+\]
+For every zero or pole outside the closed unit disk record
+$(s,\phi,\tau)$, where the point is $e^{s+i\phi}$ and the sign
+$\tau$ is $+1$ for a zero and $-1$ for a pole. Let $\nu$ be the
+counting measure of these triples with multiplicities. Write
+\[
+ g_\nu(t)=\int(t-s)_+\dd\nu,\qquad \zeta=\tau e^{iq\phi}.
+\]
+The integrated count satisfies $\limsup_{t\to\infty}\log g_\nu(t)/t=\rho$. Indeed the
+first main theorem gives the upper bound. Hadamard factorization gives
+\[
+ \log|f(e^{t+i\theta})|
+  =\int\tau K_p(t-s,\theta-\phi)\dd\nu+O_f(1+t+e^{pt})
+\]
+as $t\to\infty$, in $L^1$. To see this, the two canonical products
+have order at most $\rho$ by the kernel estimates and counting
+bounds. After also dividing out a fixed rational factor for the remaining
+points, the zero-free entire quotient has order at most $\rho$
+by the characteristic inequalities. It is therefore the exponential
+of a polynomial of degree at most $p$. If the rate
+of $g_\nu$ were smaller, choose an exponent strictly between
+$\max(p,\limsup\log g_\nu(t)/t)$ and $\rho$. The same kernel
+estimates would bound the order of $f$ by that exponent, a contradiction.
+
+\sub{The adjusted function}
+Set $L=d^{-1/4}$, $h=d^{1/2}$ and
+\[
+ W(x)=e^{qx}\exp\big(-\tfrac12\operatorname{dist}(\sigma x,[0,L])\big).
+\]
+For the measures below define
+\begin{align*}
+ P_\nu(t)&=\min_{|\gamma|=1}\int W(t-s)(1-\Re(\overline\gamma\zeta))\dd\nu,\\
+ F_\nu(t)&=g_\nu(t)-hP_\nu(t).
+\end{align*}
+The weight retains the size of the $q$th harmonic over a long
+interval. Its two tails make $P_\nu$ finite and continuous.
+The scaling of $h,L$ ensures $hL\to0$ and $hB\to\infty$.
+The first limit keeps the penalty small at a maximum of a weighted
+count. The second lets the gain $BhP(0)$ at the selected radius pay
+for a loss proportional to $P(0)$ in the angular comparison.
+
+\secn{3}{Selection and passage to a limit}
+For fixed $d$ take $\eps_j\downarrow0$ with $0<\eps_j<d/2$. Choose
+$b_j\to\infty$ with $g_\nu(b_j)e^{-(\rho-\eps_j)b_j}\to\infty$.
+Use the weights
+\[
+ w_j(t)=\exp(-\rho t-\eps_j(|t-b_j|-b_j)).
+\]
+Then $C_j=\max_t w_j(t)g_\nu(t)$ is finite and tends to infinity.
+In fact $g_\nu$ vanishes for $t\le0$ and $w_jg_\nu$ decays at $+\infty$.
+
+\sub{Control of the cost}
+At any $t$, the mass on $[t+u,t+u+1]$ is at most $g_\nu(t+u+2)$.
+It follows by summing over integer $u$ that
+\[
+ w_j(t)\int W(t-s)\dd\nu\ll C_j(1+L).
+\]
+Indeed $w_j(t)/w_j(t+u)\le e^{\rho u+\eps_j|u|}$. On the interval
+$0\le-\sigma u\le L$ the additional exponential is bounded by
+$e^{(d+\eps_j)L}$, and the two tails sum geometrically. Since
+$P_\nu(t)\le\int W(t-s)\dd\nu$ (average over $\gamma$), at a
+maximum of $w_jg_\nu$ the cost $hw_jP_\nu$ is at most $C_j/2$
+for small $d$. Also $w_jF_\nu\le w_jg_\nu$.
+Thus $w_jF_\nu$ has a positive maximum $c_j\ge C_j/2$.
+Choose a maximizing $t_j$. Since $c_j\to\infty$, $t_j\to\infty$.
+Translate $s$ by $-t_j$ and divide the measure by $F_\nu(t_j)$.
+The resulting $\mu_j$ satisfy
+\[
+ F_{\mu_j}(0)=1,\qquad F_{\mu_j}(u)\le e^{\rho u+\eps_j|u|},
+ \qquad g_{\mu_j}(u)\le2e^{\rho u+\eps_j|u|}.
+\]
+
+\sub{The limiting measure}
+A subsequence converges vaguely to a positive measure $\mu$ by
+the local mass bounds. Write $g=g_\mu$, $P=P_\mu$.
+The two tails are uniformly summable for each fixed $d$, so
+\eqbox{g(0)=1+hP(0),\qquad g(t)\le e^{\rho t}+hP(t),
+ \qquad g(t)\le2e^{\rho t}.}
+For $P$ one can pass to the limit in the total $W$ mass and in its
+complex $\zeta$ moment separately. In particular
+$P(0)\ll 1+L$. We write $\mu$ also for its marginal on $s$ when
+the angles and signs do not enter an integral. Then $g''=\mu$.
+
+\secn{4}{The potential at the chosen radius}
+Define the real functions
+\[
+ u(\theta)=\int \tau K_p(-s,\theta-\phi)\dd\mu,\qquad
+ U(\theta)=\int K_p(-s,\theta)\dd\mu,\qquad
+ \mathcal T=\tfrac12(g(0)+\av{|u|}).
+\]
+The scaled logarithms at $t_j$ converge in $L^1$ to $u$. Indeed
+$F_\nu(t_j)\ge c_j e^{(\rho-\eps_j)t_j}$, and $\rho-\eps_j>p$
+with a fixed gap for fixed $d$. Tails are controlled by Section 1.
+On compact sets use continuity of the kernel into $L^1$, approximating
+it uniformly in that norm by a finite partition of unity with fixed
+$L^1$ values. Jensen's formula gives, up to an additive constant,
+$2T=N(r,0)+N(r,\infty)+\av{|\log|f||}$. Hence
+\eqbox{\mathcal T\ge(B+\xi)g(0).}
+
+\sub{Local concentration}
+The limiting measure has no atom at $s=0$. In fact
+\[
+ \mu([-v,v])\ll v\qquad(0<v\le1).
+\]
+To prove this, $\log W$ is concave with slopes bounded by $q+1$.
+Using at $x$ a supporting line of slope $b$ gives
+$W(x+v)+W(x-v)-2W(x)\le 2W(x)(\cosh(bv)-1)\ll v^2 W(x)$
+for $|v|\le2$. Test $P(v),P(-v)$ with a minimizer for $P(0)$.
+Consequently $P(v)+P(-v)-2P(0)\le C_q v^2 P(0)$.
+The boxed inequalities on page 4 and $hP(0)\ll1$ give
+$g(v)+g(-v)-2g(0)\ll v^2$. Apply this with $2v$ in place of $v$
+and use the triangular kernel $(2v-|s|)_+$ to get the claim.
+In particular
+\[
+ \int_{|s|\le1}(1+|\log|s||)\dd\mu\ll1 .
+\]
+For example, integrate $\mu([-e^{-y},e^{-y}])$ over $y>0$
+to bound the logarithmic part. This argument uses only the
+maximizing property of the adjusted function.
+
+The estimate prevents a logarithmic singularity at a point of the
+divisor from producing an additional sign interval arbitrarily close
+to a ray in the single-ray comparison. No smoothness of the original
+divisor is required.
+
+
+\secn{5}{The dominant harmonic}
+For $x\ne0$ put $a(x)=q^{-1}e^{qx}\one_{\{\sigma x>0\}}$. Then
+\[
+ K_p(x,\theta)=\sigma a(x)\cos(q\theta)+H(x,\theta),\qquad
+ H=\begin{cases}K_{q-1}&x>0,\\ K_q&x<0.\end{cases}
+\]
+Use two different weights
+\[
+ w(x)=\int_0^{e^x}\frac{t^q}{1+t^2}\dd t,\qquad
+ v(x)=e^{qx-|x|/2}.
+\]
+For $x<0$, $w(x)\asymp e^{(q+1)x}$. For $x>0$, $w(x)\asymp
+e^{(q-1)x}$ if $q>1$ and $w(x)\asymp1+x$ if $q=1$.
+In particular $w\ll v\le W\le qa+v$.
+The $L^1$ norm of $H$ is $O(w)$, as is its $C^2$ norm on arcs a
+fixed distance from zero. Its supremum norm is
+$O(w+\one_{\{|x|\le1\}}|\log|x||)$. These bounds follow from the
+power series at zero, factoring out $e^{x+i\theta}$ inside the
+logarithm for large $x$, and $|1-e^{x+i\theta}|\ge |1-e^x|$.
+
+By $w(x)\gg x_+$ and the mass bound $\mu([s,s+1])\le g(s+2)$,
+\[
+ 1\ll \int w(-s)\dd\mu\ll\int v(-s)\dd\mu\ll1 .
+\]
+Section 4 thus bounds every integral of signed, translated remainders
+in supremum norm by a constant, even with a different angle at each
+point of the divisor. These integrals are continuous in $\theta$ by
+the same domination since $\mu$ gives zero mass to $s=0$.
+The slower decay of $v$ compared with $w$ will allow us to control
+$W$ outside the half-line where $a$ is nonzero.
+
+\sub{Two measures of misalignment}
+Rotate the angles so that $\int a(-s)\zeta\dd\mu=M\ge0$ is real.
+This preserves $P$ and $\av{|u|}$. Put $A=\int a(-s)\dd\mu$ and
+\begin{align*}
+ D&=A-M=\int a(-s)(1-\Re\zeta)\dd\mu, &
+ Z&=\int v(-s)(1-\Re\zeta)\dd\mu .
+\end{align*}
+Then $Z\ll1$ and for bounded remainders $R,R_0$ we have
+\[
+ u=\sigma M\cos(q\theta)+R,\qquad U=\sigma A\cos(q\theta)+R_0 .
+\]
+Since $\av{|\cos(q\theta)|}=2/\pi$, Section 4 and $1\le g(0)\le2$
+give $A\ge M\ge\pi B-O(1)=q/d-O(1)$.
+
+\secn{6}{Control of the angular cost}
+Set $b(x)=e^{qx}$ for $\sigma x\ge0$ and $b(x)=e^{qx-|x|}$
+otherwise. With convolution on $\R$ one has
+\[
+ b*W\ll L W,\qquad \int b(-s)P(s)\dd s\ll L(D+Z).
+\]
+In the convolution remove the common exponential and use the coordinate
+$y=\sigma x$. For $f_0(y)=\exp(-\operatorname{dist}(y,[0,L])/2)$,
+$\int_{-\infty}^y f_0\le(L+4)f_0(y)$ by direct integration.
+The other half is $\int_{-\infty}^0 e^z f_0(y-z)\dd z\le2f_0(y)$.
+Test $P(s)$ with $\gamma=1$ and use Tonelli and $W\le qa+v$
+for the second estimate.
+
+\sub{Mass in the long interval}
+Integrating $g''=\mu$ twice by parts yields
+\[
+ A=q\int_{\sigma x>0}e^{qx}g(-x)\dd x+O(1).
+\]
+The boundary terms at zero are bounded, and those at infinity vanish
+since $0\le g'_\pm(t)\le g(t+1)\ll e^{\rho t}$. Replacing $g(-x)$
+by $e^{-\rho x}$ in the integral with factor $q$ gives $q/d$.
+As $M\ge q/d-O(1)$ and $g(-x)-e^{-\rho x}\le hP(-x)$, we have
+\[
+ D+q\int_{\sigma x>0}e^{qx}(e^{-\rho x}-g(-x))_+\dd x
+ \le O(1)+O(hL(D+Z)).
+\]
+Since $hL=o(1)$ and $Z\ll1$, both terms on the left are bounded.
+\[
+ \text{Hence}\quad \int_{0<\sigma x<L}e^{qx}g(-x)\dd x
+ \ge\int_0^L e^{-dy}\dd y-O(1)\gg L.
+\]
+Two more integrations by parts give $\int W(-s)\dd\mu\gg L$.
+Indeed on that interval $W=e^{qx}$ and the endpoint terms involving
+$e^{qx}g(-x)$ and $e^{qx}g'_\pm(-x)$ are bounded. In detail, on
+$(l,r)=\{x:0<\sigma x<L\}$,
+\[
+ \int_{l<-s<r}e^{-qs}\dd\mu
+ =q^2\int_l^r e^{qx}g(-x)\dd x
+  +\big[e^{qx}(-g'(-x)-qg(-x))\big]_{l+}^{r-}
+\]
+with derivatives taken from inside the interval.
+
+\sub{Comparison with the optimal direction}
+Let $\gamma$ minimize $P(0)$. Integrate
+$|1-\gamma|^2\le 2|1-\zeta|^2+2|\zeta-\gamma|^2$ against $W(-s)$
+to get $|1-\gamma|^2\ll (D+Z+P(0))/L$. Applying the triangle
+inequality through $\gamma$ in the integral for $Z$, using $v\le W$
+and $\int v(-s)\dd\mu\ll1$, then absorbing $O(Z/L)$ gives
+\eqbox{Z\ll P(0)+D/L.}
+
+\secn{7}{The sign intervals for a single ray}
+Let $\theta_k=(2k+1)\pi/(2q)$, $0\le k<2q$, with indices taken
+modulo $2q$. Take arcs of radius $\pi/(8q)$ around these nodes.
+There $R_0$ is bounded in $C^2$ by Section 5. Elsewhere $|\cos(q\theta)|$
+is bounded below. Hence, for large $A$, the only zeros of $U$ are
+simple zeros $\beta_k=\theta_k+O(A^{-1})$, one per arc.
+
+At a node, differentiating the kernel with respect to $r=e^x$ and
+integrating from zero gives
+\[
+ b_x(k):=(-1)^k H(x,\theta_k)
+  =\int_0^{e^x}\frac{t^q\sin\theta_k}
+             {1-2t\cos\theta_k+t^2}\dd t .
+\]
+Indeed the kernel there equals $K_{q-1}$ and
+$e^{iq\theta_k}=i(-1)^k$. Explicitly,
+\[
+ \frac{\partial K_{q-1}}{\partial r}
+  =-\Re\frac{r^{q-1}e^{iq\theta_k}}{1-re^{i\theta_k}}
+  =(-1)^k\frac{r^q\sin\theta_k}{1-2r\cos\theta_k+r^2}.
+\]
+Thus $(-1)^k R_0(\theta_k)$ has the
+sign of $\sin\theta_k$. The derivative of $U$ on that arc has sign
+$-\sigma(-1)^k$. Consequently
+\eqbox{\sg(\beta_k-\theta_k)=\sigma\,\sg(\sin\theta_k).}
+
+\sub{A convexity test}
+Let $I=\{\theta:U(\theta)>0\}$ and
+$J(x)=\av{\one_I K_p(x,\cdot)}$. The endpoints of $I$ stay away
+from zero. The Laplacian identity, integrated over $I$, gives
+\[
+ J''=\one_I(0)\delta_0+\psi(x)\dd x,\qquad
+ 2\pi\psi(x)=-\sigma\sum_{k=0}^{2q-1}(-1)^k
+                   \partial_\theta K_p(x,\beta_k).
+\]
+This identity follows by integrating $-\partial_\theta^2 K_p$
+on each component of $I$ and including the point mass from the
+Laplacian. One can smooth $\one_I$ first because the kernel is smooth
+at the endpoints. For $\sigma=+1$, $\beta_0$ is a right endpoint.
+The angular derivative at any endpoint is
+\[
+ \partial_\theta K_p(x,\beta)=
+ r^{p+1}\frac{\sin((p+1)\beta)-r\sin(p\beta)}
+                   {1-2r\cos\beta+r^2}.
+\]
+In particular $|\psi(x)|\ll b(x)$, with $b$ from Section 6.
+We next show that $\psi$ stays nonnegative for all $x$, including
+the end where the leading terms of the sum cancel.
+
+\secn{8}{Convexity and radial comparison}
+Write $F(r)=2\pi\psi(x)/r^{p+1}$. At unshifted nodes the corresponding
+sum $F_0$ is
+\[
+ F_0(r)=\begin{cases}
+ 2q r^{2q-1}/(1+r^{2q})&\sigma=+1,\\
+ 2q/(1+r^{2q})&\sigma=-1 .
+ \end{cases}
+\]
+In the first case the summands are $(r-\cos\theta_k)/
+(1-2r\cos\theta_k+r^2)$. Sum them using the logarithmic derivative
+of $r^{2q}+1$. In the second case they are one minus $r$ times
+the first summands. Positivity therefore persists on compact
+subintervals of $(0,\infty)$ for small shifts.
+
+\sub{The two ends}
+For $\sigma=+1$, $rF(r)$ is positive for large $r$, uniformly
+near the nodes, by continuity in $1/r$ and its unshifted limit $2q$.
+At $r=0$ the derivative of the $k$th summand of $F$ with respect to
+$\beta_k$ at $\theta_k$ equals $(q+1)\sin\theta_k$.
+This sign persists in a fixed neighborhood of $(0,\theta_k)$.
+Thus the shifts in Section 7 increase each summand for small $r$.
+
+For $\sigma=-1$, positivity near $r=0$ follows by continuity.
+At $1/r=0$ the angular derivative of the $k$th summand of $rF$
+at $\theta_k$ equals $-(q-1)\sin\theta_k$. For $q>1$ the shifts
+again increase each summand near this end. For $q=1$, $p=0$,
+each numerator $(-1)^k\sin\beta_k$ is positive. This proves $J''\ge0$.
+
+\sub{Applying the test}
+Since $g''=\mu$, two integrations by parts and Sections 3 and 6 give
+\begin{align*}
+ \av{U_+}&=\int J(-s)\dd\mu=\int g(-x)\dd J''(x)\\
+ &\le \int e^{-\rho x}\dd J''(x)+O\big(hP(0)+hL(D+Z)\big)\\
+ &\le B+O\big(hP(0)+hL(D+Z)\big).
+\end{align*}
+For the error we used
+$\int P(-x)\dd J''(x)\le P(0)+C_q\int b(x)P(-x)\dd x$.
+The last model integral is $\av{\one_I H_\rho}\le B$ by two
+integrations by parts. All boundary terms vanish by the growth
+bounds on $g,g'_\pm$ and the tail estimates of Section 1, which
+hold also for the $x$ derivative of the kernel at either end.
+
+
+\secn{9}{The effect of moving a sign change}
+Write $S(\theta)=\sg(\sigma\cos(q\theta))$ and $\mathcal A$ for the
+union of the arcs in Section 7. For a real function $Y$ bounded
+on the circle and bounded in $C^1(\mathcal A)$ put
+\[
+ E_M(Y)=\av{|G|-SG},\quad G=\sigma M\cos(q\theta)+Y,\qquad
+ Q_M(Y)=\frac{\sum_k Y(\theta_k)^2}{2\pi qM}.
+\]
+In this section bounds are uniform on any fixed ball in these
+norms. For large $M$ the integrand of $E_M$ vanishes outside
+$O(1/M)$ neighborhoods of the nodes. Each arc contains one
+simple zero of $G$ at
+\[
+ \theta_k+\frac{\sigma(-1)^kY(\theta_k)}{qM}+O(M^{-2}).
+\]
+
+\sub{Uniform difference estimates}
+For a variation $Y+tJ_1$, differentiation under the integral gives
+$E'_M(Y)[J_1]=\av{(\sg G-S)J_1}$, where the prime here denotes
+variation of $Y$. The exceptional zeros have measure zero.
+Write $\|\cdot\|_*$ for the sup norm on $\mathcal A$. Then
+\begin{align*}
+ |E'_M(Y)[J_1]|&\ll M^{-1}\|J_1\|_*,\\
+ |(E'_M(Y)-E'_M(Y'))[J_1]|&\ll M^{-1}\|Y-Y'\|_*\|J_1\|_*.
+\end{align*}
+Indeed the two zeros on the same arc differ by at most
+$O(\|Y-Y'\|_*/M)$ by the lower bound on the slope. Integrating over
+the oriented intervals from the nodes to the shifted zeros gives
+\[
+ E'_M(Y)[J_1]=\frac{\sum_k Y(\theta_k)J_1(\theta_k)}{\pi qM}
+                  +O(M^{-2}\|J_1\|_{C^1(\mathcal A)}).
+\]
+The signed factor in the integral at node $k$ is
+$2\sigma(-1)^k$ before division by $2\pi$. Along a segment we obtain
+\[
+ E_M(Y)-E_M(Y')=Q_M(Y)-Q_M(Y')
+              +O(M^{-2}\|Y-Y'\|_{C^1(\mathcal A)}).
+\]
+Also $|E_M(Y)-E_A(Y)|\ll D/M^2$ for $A=M+D$, by differentiating
+in the amplitude. The support has length $O(1/M)$ and there
+$|\cos(q\theta)|\ll1/M$.
+
+\secn{10}{A strict comparison on discrete rays}
+For each point choose a nearest ray $j\pi/q$ with $\tau=(-1)^j$,
+$0\le j<2q$, breaking ties measurably. Thus $\phi=j\pi/q+e$
+modulo $2\pi$, $|e|\le\pi/q$, and $1-\Re\zeta\asymp e^2$.
+Write $\mu_j^*$ for the restriction to class $j$ and
+$m_j=\int w(-s)\dd\mu_j^*$. Relabel the largest class as zero by a
+rotation through $-j_*\pi/q$ and multiplication of all signs by
+$(-1)^{j_*}$. This leaves $\zeta$ and $\av{|u|}$ unchanged. Then
+$m_0\gg1$. Put $m=\sum_{j\ne0}m_j$ and
+\[
+ V(\theta)=\sum_j(-1)^j\int H(-s,\theta-j\pi/q)\dd\mu_j^* .
+\]
+We have $\av{SV}=\av{SR_0}$ and $\|V-R_0\|_{C^1(\mathcal A)}\ll m$.
+
+\sub{A discrete sine expansion}
+At the nodes, multiplication by $(-1)^k$ turns each contribution
+to $V$ into a cyclic shift $b_{-s}(k-j)$ of the vector in Section 7.
+For $0<t<1$ one has
+\[
+ \frac{\sin\theta_k}{1-2t\cos\theta_k+t^2}
+ =\sum_{\ell=1}^q\frac{t^{\ell-1}+\one_{\{\ell<q\}}t^{2q-\ell-1}}
+                         {1+t^{2q}}\sin(\ell\theta_k).
+\]
+Group the series $\sum_{n\ge1}t^{n-1}\sin(n\theta_k)$ using reflection
+$n\mapsto2q-n$ and sign reversal under $n\mapsto n+2q$.
+For $t>1$ use $1/t$ and multiply by $t^{-2}$. Thus all sine
+coefficients of $b_x$ are positive and the first is $\gg w(x)$.
+
+Different frequencies remain orthogonal under any cyclic shift by
+the finite geometric sum. A sine vector at frequency $\ell$ has
+inner product with its $j$-shift equal to its squared norm times
+$\cos(\ell j\pi/q)$, also for $\ell=q$. Hence
+\[
+ \sum_k b_x(k)\big(b_y(k)-b_y(k-j)\big)\gg w(x)w(y)
+ \quad (j\not\equiv0\bmod 2q).
+\]
+Integrate over pairs of points. All differences are nonnegative
+and pairs involving class zero and another class give a gain
+$\gg m_0m$. Section 9 now gives, with some $c_q>0$,
+\eqbox{E_M(V)\le E_M(R_0)-c_q m/M.}
+Indeed the sum of squares for $Q_M(V)$ is a double integral of
+inner products with relative shift $j-j'$. For $Q_M(R_0)$ all
+relative shifts are zero. Thus the gain in $Q_M$ is $\gg m/M$,
+and the error is $O(m/M^2)$.
+
+\secn{11}{Arbitrary directions and the contradiction}
+Form $\widetilde R$ from $R$ by resetting $e$ to zero when
+$|e|>\pi/(8q)$. Call the new deviations $\widetilde e$.
+Since $\int w(-s)e^2\dd\mu\ll Z$, the change costs
+$\av{|R-\widetilde R|}\ll Z$. The new remainder has uniform
+$C^1$ bounds on $\mathcal A$, since all shifted singularities stay
+a fixed distance away. Also
+\[
+ \big|\av{S(\widetilde R-V)}\big|\ll Z .
+\]
+Indeed $\av{S(\theta)H(x,\theta-y)}$ is even in $y$. Its second
+derivative is $O(w(x))$ for $|y|\le\pi/(8q)$ by shifting the
+integration intervals and differentiating at their endpoints.
+The sign changes from $j\pi/q$ and $(-1)^j$ cancel.
+
+\sub{Controlling the linear term}
+On the arcs put $\Delta=\widetilde R-V$. Taylor expansion gives
+\[
+ \|\Delta\|_*\ll\sqrt Z,\qquad
+ \Delta=-\int \widetilde e\,\partial_\theta H(-s,\cdot)\dd\mu_0^*
+                  +O(Z+\sqrt{mZ}).
+\]
+The quadratic errors sum to $O(Z)$. The linear terms from the other
+classes cost $O(\sqrt{mZ})$ by Cauchy--Schwarz. The displayed first
+variation is odd, so its pairing with $E'_M(R_0)$ vanishes by
+evenness. Section 9 applied along $V+t\Delta$ now gives
+\[
+ |E_M(\widetilde R)-E_M(V)|
+       \ll (Z+\sqrt{mZ}+m\sqrt Z)/M .
+\]
+Indeed, after subtracting $E'_M(R_0)[\Delta]$, the remaining
+error is $\ll M^{-1}(\|V-R_0\|_*+\|\Delta\|_*)\|\Delta\|_*$.
+Since $m\ll1$, Young's inequality absorbs the mixed terms into the gain
+of Section 10 and $O(Z/M)$.
+
+\sub{Finishing the proof}
+Use $\av{|u|}\le 2M/\pi+\av{S\widetilde R}
++E_M(\widetilde R)+O(Z)$ and the corresponding identity for $U$.
+Replacing $E_M(R_0)$ by $E_A(R_0)$ gives
+\[
+ \av{|u|}\le\av{|U|}-2D/\pi+O(Z+D/M^2).
+\]
+As $\av U=g(0)$, Sections 8 and 6 imply
+\begin{align*}
+ \mathcal T&\le B-D/\pi+O\big(Z+D/M^2+hP(0)+hL(D+Z)\big)\\
+ &\le B-D/(2\pi)+C_q P(0).
+\end{align*}
+Here $1/L,hL,1/M$ tend to zero. This contradicts
+$\mathcal T\ge(B+\xi)(1+hP(0))$ since $Bh\to\infty$.\proofend
+
+
+\secn{12}{The lower order as a second parameter}
+Write $\lambda=\liminf_{r\to\infty}\log T(r,f)/\log r$ and let
+$\rho$ denote the corresponding upper order. On
+$\mathcal J_q=(q-\eta_q,q+\eta_q)$ define $\kappa(q)=0$ and
+$\kappa(q\pm d)$ by the two formulas on page 1.
+We claim that for every $\alpha\in(\lambda,\rho)\cap\mathcal J_q$,
+\eqbox{K(f)\ge\kappa(\alpha).}
+The case $\alpha=q$ is immediate. Otherwise use the parameters $p$,
+$d,\sigma,B$ for $\alpha$ in place of the order in Sections 1--11.
+A truncation permits the selected exponent to cross an integer.
+
+\sub{Truncation at small values of the characteristic}
+Choose $\lambda<\beta<\alpha$ and $R_j\to\infty$ so that
+$T(e^{R_j+1},f)\le e^{\beta R_j}$ and the circle of radius $e^{R_j}$
+meets no zero or pole. This is possible by the definition of $\lambda$
+and a bounded decrease of the logarithmic radii. More precisely,
+start with radii on the log scale $b\to\infty$ such that
+$T(e^b,f)\le e^{\beta' b}$ for $\lambda<\beta'<\beta$ and take
+$R_j$ between $b-2$ and $b-1$. Retain the divisor
+$\nu^{(j)}$ with $0<s<R_j$. Set
+\[
+ C_j=\sup_t e^{-\alpha t}g_{\nu^{(j)}}(t),\qquad
+ U_j(t,\theta)=\int\tau K_p(t-s,\theta-\phi)\dd\nu^{(j)} .
+\]
+Then $\|U_j(t,\cdot)\|_1\ll_\alpha C_j e^{\alpha t}$ by the unit
+interval argument in Section 3. Remove the finite divisor in the
+closed unit disk by dividing $f$ by a fixed rational function, writing
+$f_0$ for the quotient. In $|z|<e^{R_j}$ the difference
+$\log|f_0(z)|-U_j(\log|z|,\arg z)$ extends to a harmonic function $h_j$.
+
+Its constant term and harmonic terms of degrees $1,\ldots,p$ at the
+origin are independent of $j$, because $K_p$ starts in degree $p+1$.
+At $e^{R_j}$ the mean absolute value of $h_j$ is
+$O_{f,\alpha}((1+C_j)e^{\alpha R_j})$ by Jensen's formula.
+The Fourier coefficients are bounded by this norm, so for
+$0\le t\le R_j-1$ the geometric series gives
+\[
+ \|h_j(e^{t+i\cdot})\|_\infty\ll_{f,\alpha}
+  1+e^{pt}+(1+C_j)e^{\alpha t}e^{-(p+1-\alpha)(R_j-t)}.
+\]
+In particular $C_j\to\infty$. A bounded subsequence would imply
+$T(e^t,f)\ll_{f,\alpha}e^{\alpha t}$ for every large $t$, by the
+bound on $U_j$ and the pole count, contrary to $\rho>\alpha$. Here constants
+depending on $\alpha$ are harmless for passing to a normalized limit.
+
+\secn{13}{Selection inside the truncated disk}
+Apply Section 3 to $\nu^{(j)}$ with the simpler weight
+$e^{-\alpha t}$. The same estimate for $W$ gives
+$c_j=\max_t e^{-\alpha t}F_{\nu^{(j)}}(t)\ge C_j/2$. A maximizing
+$t_j$ tends to infinity, since the truncated counts on every fixed
+left half-line are bounded. Moreover $R_j-t_j\to\infty$.
+Indeed the total number of retained points is $O_f(e^{\beta R_j})$
+by the first main theorem at $e^{R_j+1}$. Thus for each fixed $a>0$,
+\[
+ \sup_{t\ge R_j-a}e^{-\alpha t}g_{\nu^{(j)}}(t)
+ \ll_{f,a,\alpha} (1+R_j)e^{-(\alpha-\beta)R_j}\to0.
+\]
+At $t_j$ divide by $c_j e^{\alpha t_j}$. The harmonic estimate on
+page 13 tends to zero after this division, as do the effects of the
+fixed rational factor. The counts at $t_j$ are unchanged by the
+outer truncation. The normalized measures satisfy the bounds on
+page 4 with exponent $\alpha$ and $\eps_j=0$. The rest of the proof
+on pages 5--12 applies verbatim, contradicting $K(f)<\kappa(\alpha)$.
+
+\sub{Joint extremal problem}
+Consequently for any $\lambda\le\rho$ both in $\mathcal J_q$ one has
+\eqbox{\inf_{\operatorname{low\,ord} f=\lambda,\;\operatorname{ord} f=\rho}
+        K(f)=\max_{\alpha\in[\lambda,\rho]}\kappa(\alpha)
+        =\max\{\kappa(\lambda),\kappa(\rho)\}.}
+For the lower bound use continuity when $\lambda<\rho$, and page 1
+when the orders coincide (at $q$ use $\exp(z^q)$). The endpoint
+maximum follows by monotonicity on either side of $q$.
+The attaining entire functions are constructed next.
+
+Hellerstein and Williamson \tagg{[HW, Section 6]} already constructed
+examples with the appropriate maximum when both exponents are strictly
+between the same consecutive integers. A single ray of zeros suffices
+in that case. The next construction also covers an interval containing
+$q$ in its interior. Here the direction of a zero will encode the
+sign of a derivative.
+
+The issue in crossing $q$ is that the genus of the comparison product
+changes. We use genus $q$ throughout and set the coefficient of an
+exponential factor to cancel the accumulated rounding error.
+The same product can then have both $K_{q-1}$ and $K_q$ as kernels
+in different subsequential limits.
+
+\secn{14}{A construction across an integer}
+Let $\lambda,\rho\in\mathcal J_q$ with $\lambda\le\rho$. For $t\ge0$
+put
+\begin{align*}
+ P_1(t)&=\tfrac12(\lambda+\rho)-q+
+        \tfrac12(\rho-\lambda)\sin(\log\log(t+\mathrm e)),\\
+ c(t)&=\exp\Big(\int_0^t P_1(s)\dd s\Big),\qquad Y(t)=e^{qt}c(t).
+\end{align*}
+Since $tP_1'(t)\to0$, integration by parts gives
+$t^{-1}\log Y(t)=q+P_1(t)+o(1)$. Both endpoints of $[\lambda,\rho]$
+are limit points, and for $u\ge0$
+\[
+ e^{\lambda u}\le Y(t+u)/Y(t)\le e^{\rho u}.
+\]
+Let $F_\pm(t)=q\int_0^t e^{qs}(\pm c'(s))_+\dd s$ and
+$n_\pm(t)=\lfloor F_\pm(t)\rfloor$. At each jump put a zero of the
+corresponding multiplicity at $e^{t+i\phi_\pm}$, where
+$\phi_+=0,\ \phi_-=\pi/q$. The number of zeros up to $t$ is $O(Y(t))$,
+as $F_\pm'(s)\ll Y(s)$ and $\lambda>0$. Use the canonical factors
+of genus $q$, which converge since $\rho<q+1$.
+
+\sub{Fixing the coefficient of degree \boldmath$q$}
+Define $E=n_+-n_--F_++F_-$. It is bounded, so the improper integral
+$I_\infty=\int_{[0,\infty)} e^{-qs}\dd E(s)$ converges with tail
+$O(e^{-qt})$ from $t$, by integration by parts. Multiply the product
+by $\exp((1-I_\infty/q)z^q)$ to obtain $f$.
+In $K_q$ extract $q^{-1}e^{qx}\cos(q\theta)$ for $x>0$ as in
+Section 5, taking $H(0,\cdot)=K_q(0,\cdot)$. The coefficient of
+$e^{qt}\cos(q\theta)$ after this extraction is
+\[
+  1-I_\infty/q+q^{-1}\int_{[0,t)}e^{-qs}\dd(n_+-n_-)(s)
+  = c(t)+O(e^{-qt}).
+\]
+For example, the tail from $t$ equals
+$-e^{-qt}E(t-)+q\int_t^\infty e^{-qs}E(s)\dd s$.
+Here the two rays have opposite $q$th moments and
+$\dd(F_+-F_-)(s)=q e^{qs} c'(s)\dd s$.
+The resulting error in the logarithm is $O(1)$ even if $c(t)$
+approaches zero along a subsequence.
+
+\secn{15}{Limits of the constructed product}
+Consider any $t\to\infty$ along which $P_1(t)\to a$. On bounded
+intervals of $u$, $P_1(t+u)\to a$ and
+$Y(t+u)/Y(t)\to e^{(q+a)u}$ uniformly. Consequently
+\[
+ \frac{\dd n_\pm(t+u)}{Y(t)}
+ \ \longrightarrow\ q(\pm a)_+ e^{(q+a)u}\dd u
+ \quad\text{vaguely}.
+\]
+Indeed the rounding error on any interval is at most $2/Y(t)$.
+The scaled mass on $[u,u+1]$ is $O(e^{\lambda u})$ for $u<0$
+and $O(e^{\rho u})$ for $u\ge0$. The bounds for $H$ in Section 5
+therefore give summable tails since $q-1<\lambda\le\rho<q+1$.
+The jump of $H$ at $u=0$ causes no difficulty because the limit has
+no atom there and $H$ is locally bounded in $L^1$.
+
+Put $\alpha=q+a$. For $a\ne0$ choose $\phi=\phi_{\sg a}$.
+The scaled logarithm $\log|f(e^{t+i\theta})|/Y(t)$ tends in $L^1$ to
+\[
+ \cos(q\theta)+q|a|\int_\R H(-u,\theta-\phi)e^{\alpha u}\dd u
+   =\frac{q|a|}{\alpha^2}H_\alpha(\theta-\phi).
+\]
+Indeed the extracted part of $K_{\lfloor\alpha\rfloor}$ in Section 5
+integrates to $\cos(q\theta)$ with this density, since
+$\cos(q\phi)=\sg a$ and
+$|a|\int_{a u<0} e^{a u}\dd u=1$.
+Integrating $(-u)_+$ against the limiting density also gives $N(e^t,0,f)/Y(t)\to q|a|/\alpha^2$.
+For $a=0$ the scaled logarithm tends to $\cos(q\theta)$ and the
+scaled count tends to zero.
+
+\sub{Attainment and equality}
+Every sequence admits such a subsequence and all limiting positive
+means are strictly positive. Hence $T(e^t,f)\asymp Y(t)$, giving
+the required orders. The ratio $N/T$ tends to $\kappa(\alpha)$
+along each such subsequence, including $\alpha=q$. This proves
+attainment on page 14.
+
+Just below $q$, $K(f)=\kappa(\rho)$ forces $\lambda=\rho$ by
+Section 12 at intermediate exponents. Just above $q$, equality is
+possible precisely for lower orders satisfying
+\[
+ q-\pi^{-1}\arcsin(q\kappa(\rho))\le\lambda\le\rho .
+\]
+This follows by the same comparison and the construction. The lower
+endpoint lies in $\mathcal J_q$ since $q\kappa(q+d)<\sin(\pi d)$.
+
+
+\secn{16}{The deficiency sum for entire functions}
+For entire functions with prescribed lower and upper orders
+$\lambda,\rho\in\mathcal J_q$, the preceding results imply
+\eqbox{\max_f\ \sum_{a\in\widehat{\C}}\delta(a,f)
+       =2-\max\{\kappa(\lambda),\kappa(\rho)\}.}
+Here $\delta(a,f)=1-\limsup_{r\to\infty}N(r,a,f)/T(r,f)$, with
+$\delta(\infty,f)=1$ for an entire function. In particular, if only
+the upper order is prescribed the answer is $2-\kappa(\rho)$.
+
+\sub{Reduction to a two-value bound}
+For a fixed finite set $E\subset\C$, separation of its elements gives
+\[
+ \sum_{a\in E}m(r,1/(f-a))
+  \le m(r,1/f')+\sum_{a\in E}m(r,f'/(f-a))+O_E(1).
+\]
+At any point at most one distance $|f-a|$ can be smaller than a
+sufficiently small fixed constant. For that term use
+$1/(f-a)=(1/f')f'/(f-a)$ before taking positive logarithms.
+By the finite-order logarithmic derivative lemma the last sum is
+$O_{f,E}(\log r)$ for all sufficiently large $r$. Similarly
+$T(r,f')\le T(r,f)+O_f(\log r)$.
+
+The derivative has the same two orders as $f$. Indeed integration
+along radii and the Poisson majorant for $\log^+|f'|$ give
+$T(r,f)\le 3T(2r,f')+O_f(\log r)$. Since $\lambda>0$, these
+additive errors are negligible. Dividing by $T(r,f)$ and taking
+lower limits now yields
+\[
+ \sum_{a\in E}\delta(a,f)\le\delta(0,f')
+       =1-K(f')\le1-\max\{\kappa(\lambda),\kappa(\rho)\}.
+\]
+Take the supremum over finite $E$ and add the deficiency at infinity.
+For the entire example in Sections 14--15, zero and infinity already
+supply the full sum. This proves the formula. \proofend
+
+\secn{17}{Scope and sources}
+\sub{What is local in the argument}
+All smallness requirements on $d$ in Sections 3--11 involve constants
+depending only on the fixed positive integer $q$. Tail convergence
+in the passage to a limit is taken at fixed $d$. The uniform estimates
+used after that passage concern the remainder $H$, the weights, and
+the sign intervals. The proof gives no numerical value for $\eta_q$.
+For orders between these neighborhoods the general extremal question
+remains outside the scope of this draft.
+
+For $\rho<1$ the value of $k(\rho)$ was already known. When
+$\rho>1$ the proposed advance here is the exact constant on the
+stated intervals for arbitrary meromorphic functions, together with
+the joint formula when the lower order is prescribed. Sections 12--15
+also describe which lower orders occur at equality within this range.
+The accompanying tests play no role in the argument.
+
+\sub{Primary sources and problem statements}
+\tagg{[N]} R. Nevanlinna,
+\href{https://doi.org/10.1007/BF02543858}{Zur Theorie der meromorphen Funktionen},
+\textit{Acta Math.} \textbf{46} (1925), 1--99.
+See p.~49, formula (31), for the comparison example and the candidate
+upper bound.
+
+\tagg{[HW]} S. Hellerstein and J. Williamson,
+\href{https://doi.org/10.1007/BF02786792}{Entire functions with negative zeros
+and a problem of R. Nevanlinna},
+\textit{J. Analyse Math.} \textbf{22} (1969), 233--267.
+See Theorem 1 and the examples in Section 6.
+
+\tagg{[O]} M. Ozawa,
+\href{https://doi.org/10.2996/kmj/1138036994}{A method to a problem of R. Nevanlinna, II},
+\textit{Kodai Math. J.} \textbf{8} (1985), 25--32. Theorem 2 gives a
+related intermediate-exponent bound with an additional angular factor.
+
+\tagg{[M]} J. Miles,
+\href{https://www.acadsci.fi/mathematica/Vol34/vol34pp69-108.pdf}{On a problem of Nevanlinna},
+\textit{Ann. Acad. Sci. Fenn. Math.} \textbf{34} (2009), 69--108.
+See pp.~69--71 for the historical attribution, the theorem with
+regular counting and the obstacle to pointwise ray comparison.
+
+\tagg{[HL]} W. K. Hayman and E. F. Lingham,
+\href{https://arxiv.org/abs/1809.07200}{Research Problems in Function Theory},
+arXiv:1809.07200v2 (2018), Problems 1.7 and 1.8, pp.~7--8.
+These list the deficiency problem of Edrei and Fuchs and the two-value
+inequality attributed to Pfluger, including an equality question.
+\end{document}
